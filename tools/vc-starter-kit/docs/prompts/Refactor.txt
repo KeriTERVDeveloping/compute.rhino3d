@@ -1,0 +1,23 @@
+# Refactor Prompt
+# Használat: Másold be az AI asszisztensnek kód refaktoráláskor
+
+Olvasd be: docs/DEVELOPING.md
+
+REFAKTOR: {REFAKTOR_CÉL}
+
+ÉRINTETT TERÜLET:
+- {Modul/osztály/fájl neve}
+
+MIT SZERETNÉK:
+{Részletes leírás - pl. "Extract method", "Rename", "Move to separate file", stb.}
+
+KORLÁTOK:
+- Ne változzon a publikus API
+- Tesztek továbbra is fussanak
+- {Egyéb korlát}
+
+Hozd létre:
+1. Git branch-et: refactor/{refactor-name}
+2. Végezd el a refaktorálást kis lépésekben
+3. Ellenőrizd, hogy a tesztek futnak
+

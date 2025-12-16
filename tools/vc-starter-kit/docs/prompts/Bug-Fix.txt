@@ -1,0 +1,23 @@
+# Bug Fix Prompt
+# Használat: Másold be az AI asszisztensnek bug javításkor
+
+Olvasd be: docs/DEVELOPING.md
+
+BUG JAVÍTÁS: {BUG_LEÍRÁS}
+
+REPRODUKÁLÁS:
+1. {Lépés 1}
+2. {Lépés 2}
+3. {Elvárt vs. aktuális viselkedés}
+
+ÉRINTETT FÁJLOK (ha ismert):
+- {fájl1}
+- {fájl2}
+
+PRIORITÁS: Kritikus | Közepes | Alacsony
+
+Hozd létre:
+1. Git branch-et: fix/{bug-name}
+2. Javítsd a hibát
+3. Frissítsd a TODO backlog-ot ha szükséges
+

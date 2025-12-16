@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AECHash.Compute.Node", "AECHash.Compute.Node.csproj", "{6612D2E7-C178-1539-93A3-BD7731293550}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "compute.geometry", "..\..\..\..\mcneel\compute.rhino3d\src\compute.geometry\compute.geometry.csproj", "{A558A8E2-4B24-A966-035A-C04DCC9AA7CC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6612D2E7-C178-1539-93A3-BD7731293550}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6612D2E7-C178-1539-93A3-BD7731293550}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6612D2E7-C178-1539-93A3-BD7731293550}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6612D2E7-C178-1539-93A3-BD7731293550}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A558A8E2-4B24-A966-035A-C04DCC9AA7CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A558A8E2-4B24-A966-035A-C04DCC9AA7CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A558A8E2-4B24-A966-035A-C04DCC9AA7CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A558A8E2-4B24-A966-035A-C04DCC9AA7CC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3B2F8191-8418-4D5E-A213-8964A0497E6A}
+	EndGlobalSection
+EndGlobal

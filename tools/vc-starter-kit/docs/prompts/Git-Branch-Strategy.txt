@@ -1,0 +1,80 @@
+# Git Branch Strategy
+# A projekt branch és commit konvenciói
+
+## Branch típusok
+
+| Prefix | Használat | Példa |
+|--------|-----------|-------|
+| `feature/` | Új funkció fejlesztése | `feature/excel-opener-search` |
+| `fix/` | Bug javítás | `fix/login-error` |
+| `chore/` | Karbantartás, átnevezés, cleanup | `chore/rename-pdf-webhook` |
+| `refactor/` | Kód átszervezés (nincs funkció változás) | `refactor/extract-auth-service` |
+| `docs/` | Dokumentáció frissítés | `docs/update-readme` |
+
+## Commit message konvenciók (Conventional Commits)
+
+```
+<type>: <rövid leírás>
+
+[opcionális részletes leírás]
+```
+
+### Type értékek:
+- `feat:` - új feature
+- `fix:` - bug fix
+- `refactor:` - kód átszervezés
+- `chore:` - karbantartás, átnevezés
+- `docs:` - dokumentáció
+- `test:` - teszt hozzáadás/módosítás
+- `style:` - formázás (nincs kód változás)
+
+### Példák:
+```
+feat(excel-opener): add multi-extension search support
+fix(auth): resolve token validation error
+chore: rename openfile webhook to openfile-pdf for consistency
+refactor(server): extract file search logic to separate function
+```
+
+## Workflow szabályok
+
+### 1. Feature fejlesztés (nagyobb változás)
+```bash
+git checkout -b feature/{feature-name}
+# ... fejlesztés, commitok ...
+git checkout main
+git merge feature/{feature-name}
+# Opcionális: git branch -d feature/{feature-name}
+```
+
+### 2. Kis javítás / karbantartás (chore)
+```bash
+git checkout -b chore/{task-name}
+# ... módosítás ...
+git commit -m "chore: {leírás}"
+git checkout main
+git merge chore/{task-name}
+```
+
+### 3. Mikor mehet direkt main-re?
+- **SOHA** éles projektben code review nélkül
+- Kivétel: Személyes projekt, nincs CI/CD, triviális változás (pl. typo fix)
+
+## Ajánlás
+
+**Mindig branch-et használj**, még kis változtatásokra is:
+- Tiszta git history
+- Könnyebb visszakövetés
+- Rollback lehetőség
+- Code review támogatás (ha van)
+
+## Összefoglaló táblázat
+
+| Változás típusa | Branch prefix | Merge stratégia |
+|-----------------|---------------|-----------------|
+| Új feature | `feature/` | PR vagy fast-forward merge |
+| Bug fix | `fix/` | PR vagy fast-forward merge |
+| Átnevezés, cleanup | `chore/` | Fast-forward merge |
+| Kód átszervezés | `refactor/` | PR ajánlott |
+| Dokumentáció | `docs/` | Fast-forward merge |
+

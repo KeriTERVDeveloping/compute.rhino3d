@@ -1,0 +1,88 @@
+# Elemzés & Javítás Sablon
+# Használat: Másold be az AI asszisztensnek POC/teszt-kimenet elemzésekor
+
+## Munkafolyamat: Félautomata Elemzés → Javítás → Javaslat → Kérdezés
+
+ELŐZMÉNYEK:
+- Futtattad: {parancs_amit_lefuttattál}
+- Log fájl: {log_file_elérési_útja}
+- Cél: {Mi volt a teszt célja}
+
+---
+
+KÉRLEK, OLVASD BE A LOG FÁJLT ÉS:
+
+1. **ELEMEZD meg:**
+   - Hibák: Van-e hiba vagy exception?
+   - Output: Mit mutat az alkalmazás?
+   - Siker: Teljesült-e a cél?
+   - Adatok: Mely konkrét értékek/számok látszanak?
+
+2. **AZONOSÍTSD a problémákat** (ha van):
+   - Sor szám vagy üzenet
+   - Milyen típusú hiba
+   - Valószínű ok
+
+3. **JAVASOLD a javítást**:
+   - Konkrét kódmódosítás (melyik fájl, melyik sor)
+   - Vagy: beállítás módosítás
+   - Vagy: adatok/test inputs módosítás
+
+4. **KÉRDEZZ mielőtt implementálsz**:
+   - "Így szeretné-e javítani? Y/N"
+   - "Ezek közül melyik opcióval próbálkozzunk? A / B / C"
+   - "Első lépésként ezt csináljuk? Jó?"
+
+---
+
+FORMÁTUM A VÁLASZODNAK:
+
+## ELEMZÉS EREDMÉNYE
+
+### Státusz
+SIKERES / HIBA / RÉSZLEGES
+
+### Konkrét Megállapítások
+- Megfigyelt kimenet:
+  ```
+  [másolj ki 3-5 releváns sort a logból]
+  ```
+- Érték/szám: [konkrét érték amit a log mutat]
+- Hiba (ha van):
+  ```
+  [exception message vagy hiba sor]
+  ```
+
+### Diagnózis
+1. Mi történt:
+2. Miért:
+3. Bizonyíték (sor a logból):
+
+### Javasolt Javítás
+
+**OPCIÓ A — {Megoldás neve}**
+- Fájl: {fájl elérési útja}
+- Módosítás: {konkrét kódot módosítunk X-ről Y-ra}
+- Hatás: {mit fog javítani}
+- Pro: {előny}
+- Con: {hátrány}
+
+**OPCIÓ B — {Másik megoldás}**
+- [ugyanez az információ]
+
+---
+
+## KÉRDÉS
+Hogy javasoljam tovább?
+- A: Javítsd az OPCIÓ A-t, majd futtassunk újra?
+- B: Próbáljuk meg az OPCIÓ B-t?
+- C: Másvalamit szeretnél előtte?
+
+Várom a döntésedet!
+
+---
+
+## MEGJEGYZÉSEK
+- A log fájl útvonala: {projektkönyvtár}/logs/{dátum_időbélyeg}.log
+- Ha nem létezik a log, először futtasd a `#Teszteld` parancsot
+- Minden konkrét érték a logból származzon (ne általánosságban)

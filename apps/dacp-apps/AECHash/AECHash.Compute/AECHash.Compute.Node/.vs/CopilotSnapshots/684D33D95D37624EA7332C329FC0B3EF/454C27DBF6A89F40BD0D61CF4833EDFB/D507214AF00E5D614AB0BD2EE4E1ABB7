@@ -1,0 +1,50 @@
+﻿using System;
+
+namespace AECHash.Compute.Node
+{
+    // Minimal Rhino initialization wrapper based on compute.geometry patterns
+    public static class RhinoBootstrap
+    {
+        static IDisposable _core;
+
+        public static void Initialize()
+        {
+            // Initialize resolver to find Rhino system path
+            try
+            {
+                RhinoInside.Resolver.Initialize();
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException("Failed to initialize RhinoInside.Resolver: " + ex.Message, ex);
+            }
+
+            // Create headless RhinoCore
+            try
+            {
+                _core = new Rhino.Runtime.InProcess.RhinoCore(new string[] { "/nosplash" }, Rhino.Runtime.InProcess.WindowStyle.NoWindow);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException("Failed to start Rhino runtime: " + ex.Message, ex);
+            }
+
+            // Optional: configure Rhino to send writes to console in debug scenarios
+            try
+            {
+                Rhino.RhinoApp.SendWriteToConsole = true;
+            }
+            catch { }
+        }
+
+        public static void Shutdown()
+        {
+            try
+            {
+                _core?.Dispose();
+                _core = null;
+            }
+            catch { }
+        }
+    }
+}

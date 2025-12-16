@@ -1,0 +1,44 @@
+﻿using System;
+
+namespace AECHash.Compute.Node
+{
+    class Program
+    {
+        static string ghFilePath = @"C:\Compute_Definitions\CalculateBottomFaces.gh";
+
+        [STAThread]
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== AECHash POC v1: Minimal Headless GH Smoke Test ===");
+            Console.WriteLine();
+
+            try
+            {
+                Console.WriteLine("[1/3] Initializing Rhino runtime...");
+                RhinoBootstrap.Initialize();
+                Console.WriteLine("  DONE: Rhino initialized");
+
+                Console.WriteLine("[2/3] Running Grasshopper smoke test...");
+                bool ok = GhSmokeTest.RunSmokeTest(ghFilePath);
+                Console.WriteLine($"  Smoke test result: {(ok ? "SUCCESS" : "FAILED")}");
+
+                Console.WriteLine("[3/3] Shutting down Rhino runtime...");
+                RhinoBootstrap.Shutdown();
+                Console.WriteLine("  DONE: Rhino shutdown complete");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine();
+                Console.WriteLine("=== ERROR ===");
+                Console.WriteLine("Exception type: " + ex.GetType().Name);
+                Console.WriteLine("Message: " + ex.Message);
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine("Inner exception: " + ex.InnerException.Message);
+                }
+                Console.WriteLine("Stack trace: " + ex.StackTrace);
+            }
+        }
+    }
+}
+
