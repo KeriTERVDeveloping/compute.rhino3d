@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build AECHash",
+      "type": "shell",
+      "command": "dotnet build \"${workspaceFolder}\\apps\\dacp-apps\\AECHash\\AECHash.Compute\\AECHash.Compute.Node\\AECHash.Compute.Node.csproj\"",
+      "problemMatcher": ["$msCompile"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

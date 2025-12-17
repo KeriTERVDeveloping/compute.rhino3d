@@ -181,7 +181,7 @@ namespace AECHash.Compute.Node
                         if (System.IO.Directory.Exists(cand))
                         {
                             var oldPath = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
-                            if (!oldPath.Contains(cand, StringComparison.OrdinalIgnoreCase))
+                            if (oldPath.IndexOf(cand, StringComparison.OrdinalIgnoreCase) < 0)
                             {
                                 Environment.SetEnvironmentVariable("PATH", cand + ";" + oldPath, EnvironmentVariableTarget.Process);
                                 Console.WriteLine("[RhinoBootstrap] Added Rhino System dir to PATH: " + cand);

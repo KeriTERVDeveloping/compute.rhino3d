@@ -29,7 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../../../../apps/mcneel/compute.geometry/Compute.Geometry.csproj" />
+    <ProjectReference Include="../../../../ThirdParty/compute.rhino3d/src/compute.geometry/compute.geometry.csproj" />
   </ItemGroup>
 
 </Project>
