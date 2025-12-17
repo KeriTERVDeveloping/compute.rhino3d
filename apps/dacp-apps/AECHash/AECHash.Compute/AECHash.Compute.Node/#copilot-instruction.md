@@ -1,3 +1,6 @@
+# Zero-shot (chat nyelv):
+**Minden asszisztens által készített összefoglaló, riport és összegző csetüzenet alapértelmezetten magyar nyelvű legyen**, kivéve ha a felhasználó kifejezetten angol összefoglalót kér. Ez a szabály csak a chat/asszisztens által előállított összegzésekre vonatkozik — nem módosítja a projektek futtatási vagy konzol-kimeneti követelményeit.
+
 # Copilot Instructions for AECHash.Compute.Node
 
 ## Critical Encoding & UI Requirements

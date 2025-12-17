@@ -28,4 +28,8 @@
     </None>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../../../../../apps/mcneel/compute.geometry/Compute.Geometry.csproj" />
+  </ItemGroup>
+
 </Project>
