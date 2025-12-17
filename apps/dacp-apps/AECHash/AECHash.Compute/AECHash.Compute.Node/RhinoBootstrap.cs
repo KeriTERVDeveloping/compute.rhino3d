@@ -166,7 +166,53 @@ namespace AECHash.Compute.Node
             var resolverType = Type.GetType(resolverTypeName);
             if (resolverType == null)
             {
-                Console.WriteLine("[RhinoBootstrap] RhinoInside.Resolver type not available; skipping resolver initialization.");
+                Console.WriteLine("[RhinoBootstrap] RhinoInside.Resolver type not available; attempting PATH fallback.");
+
+                // Fallback: try to locate Rhino install folder and add its System dir to PATH so native RhinoLibrary can be found.
+                try
+                {
+                    string[] candidates = new string[] {
+                        Environment.ExpandEnvironmentVariables("%ProgramFiles%\\Rhino 8\\System"),
+                        Environment.ExpandEnvironmentVariables("%ProgramFiles(x86)%\\Rhino 8\\System"),
+                        "C:\\Program Files\\Rhino 8\\System"
+                    };
+                    foreach (var cand in candidates)
+                    {
+                        if (System.IO.Directory.Exists(cand))
+                        {
+                            var oldPath = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
+                            if (!oldPath.Contains(cand, StringComparison.OrdinalIgnoreCase))
+                            {
+                                Environment.SetEnvironmentVariable("PATH", cand + ";" + oldPath, EnvironmentVariableTarget.Process);
+                                Console.WriteLine("[RhinoBootstrap] Added Rhino System dir to PATH: " + cand);
+                            }
+
+                            // Try to load RhinoCommon into the process to help assembly resolution
+                            try
+                            {
+                                var rcPath = System.IO.Path.Combine(cand, "RhinoCommon.dll");
+                                if (System.IO.File.Exists(rcPath))
+                                {
+                                    Assembly.LoadFrom(rcPath);
+                                    Console.WriteLine("[RhinoBootstrap] Loaded RhinoCommon from: " + rcPath);
+                                }
+                            }
+                            catch (Exception exLoad)
+                            {
+                                Console.WriteLine("[RhinoBootstrap] Failed to load RhinoCommon.dll from System dir: " + exLoad.Message);
+                            }
+
+                            // We modified PATH and attempted a load; return so caller will try creating RhinoCore again.
+                            return;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("[RhinoBootstrap] Exception while attempting PATH fallback: " + ex.Message);
+                }
+
+                Console.WriteLine("[RhinoBootstrap] RhinoInside.Resolver not found and no PATH fallback applied; skipping resolver initialization.");
                 return;
             }
 

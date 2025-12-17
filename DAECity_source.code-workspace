@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../mcneel/compute.rhino3d"
+		}
+	],
+	"settings": {}
+}
